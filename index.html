@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application | Work From Home</title>
+    <style>
+        :root { --primary: #3b82f6; --bg: #0f172a; --card: #1e293b; --text: #f8fafc; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; padding: 20px; }
+        .container { background: var(--card); width: 100%; max-width: 500px; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #334155; }
+        h1 { text-align: center; font-size: 24px; margin-bottom: 10px; color: var(--primary); }
+        p.sub { text-align: center; color: #94a3b8; font-size: 14px; margin-bottom: 30px; }
+        .input-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #cbd5e1; }
+        input, select, textarea { width: 100%; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 10px; color: white; box-sizing: border-box; font-size: 16px; }
+        input:focus { border-color: var(--primary); outline: none; }
+        button { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        button:hover { background: #2563eb; transform: translateY(-2px); }
+        #success { display: none; text-align: center; background: #064e3b; color: #34d399; padding: 15px; border-radius: 10px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Job Application 🚀</h1>
+    <p class="sub">Work from home opportunity with Soni Trivedi. Fill details below.</p>
+    
+    <form id="applyForm">
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" name="Name" placeholder="Enter your name" required>
+        </div>
+        
+        <div class="input-group">
+            <label>Gender</label>
+            <select name="Gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Date of Birth</label>
+            <input type="date" name="DOB" required>
+        </div>
+
+        <div class="input-group">
+            <label>Full Address</label>
+            <textarea name="Address" rows="2" placeholder="Address with Pincode" required></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>WhatsApp Number</label>
+            <input type="tel" name="Phone" placeholder="10-digit number" required>
+        </div>
+
+        <div class="input-group">
+            <label>Education Qualification</label>
+            <input type="text" name="Education" placeholder="Highest degree" required>
+        </div>
+
+        <div class="input-group">
+            <label>Do you like to work in any shift?</label>
+            <select name="Shift" required>
+                <option value="Yes">Yes, I'm flexible</option>
+                <option value="No">No, specific timing</option>
+            </select>
+        </div>
+
+        <button type="submit" id="submitBtn">Submit Application</button>
+    </form>
+    
+    <div id="success">✅ Details Saved! Hum aapse jaldi baat karenge.</div>
+</div>
+
+<script>
+    // Aapka Web App URL yahan set kar diya gaya hai
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbzifKSu9jo_pfrle2GECI3a8-4Ov2A-ZE4-O5p5GvW7I4chUcKcCWJaOy7szd6rgl95og/exec'
+    const form = document.getElementById('applyForm')
+    const btn = document.getElementById('submitBtn')
+    const successMsg = document.getElementById('success')
+
+    form.addEventListener('submit', e => {
+        e.preventDefault()
+        btn.disabled = true
+        btn.innerText = "Sending Details..."
+        
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                successMsg.style.display = "block"
+                form.reset()
+                btn.style.display = "none"
+            })
+            .catch(error => {
+                console.error('Error!', error.message)
+                alert('Kuch error aaya hai, please phir se try karein.')
+                btn.disabled = false
+                btn.innerText = "Submit Application"
+            })
+    })
+</script>
+
+</body>
+</html>
